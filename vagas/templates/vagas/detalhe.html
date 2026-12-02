@@ -35,7 +35,7 @@
                style="width: {{ vaga.compatibilidade }}%"></div>
         </div>
         <p>
-          {% for skill in vaga.skills %}
+          {% for skill in vaga.lista_de_skills %}
             {% if skill in vaga.faltam %}
               <span class="badge rounded-pill text-bg-light border">{{ skill }}</span>
             {% else %}
