@@ -33,7 +33,7 @@
           <div class="card-body">
             <h3 class="h5 text-develas">Filtro na hora</h3>
             <p class="card-text">
-              Remoto, híbrido ou presencial: escolha com um clique.
+              Área, nível e modalidade: combine os filtros e ache a sua vaga.
             </p>
           </div>
         </div>
@@ -50,4 +50,17 @@
       </div>
     </div>
   </section>
+
+  {% if destaques %}
+    <section class="container pb-5">
+      <h2 class="h4 mb-4 text-center text-md-start">Fecham em breve</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for vaga in destaques %}
+          <div class="col">
+            {% include "vagas/partials/card_vaga.html" %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 {% endblock %}
