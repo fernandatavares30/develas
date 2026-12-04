@@ -12,7 +12,7 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="menu">
-      <ul class="navbar-nav ms-auto">
+      <ul class="navbar-nav ms-auto align-items-md-center">
         <li class="nav-item">
           <a class="nav-link {% if pagina == 'home' %}active{% endif %}"
              href="{% url 'home' %}">Início</a>
@@ -30,8 +30,55 @@
           <a class="nav-link {% if pagina == 'contato' %}active{% endif %}"
              href="{% url 'contato' %}">Fale Conosco</a>
         </li>
+
+        <!-- Botão de alternância de tema com Sol e Lua dentro do switch -->
+        <li class="nav-item">
+          <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="checkbox-tema" aria-label="Alternar tema claro ou escuro">
+              <input type="checkbox" id="checkbox-tema" />
+              <div class="slider">
+                <!-- Ícone do Sol (Centro sólido com pontos ao redor) -->
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="5" fill="#ffffff"/>
+                  <circle cx="12" cy="3" r="1.2" fill="#ffffff"/>
+                  <circle cx="12" cy="21" r="1.2" fill="#ffffff"/>
+                  <circle cx="3" cy="12" r="1.2" fill="#ffffff"/>
+                  <circle cx="21" cy="12" r="1.2" fill="#ffffff"/>
+                  <circle cx="5.64" cy="5.64" r="1.2" fill="#ffffff"/>
+                  <circle cx="18.36" cy="18.36" r="1.2" fill="#ffffff"/>
+                  <circle cx="18.36" cy="5.64" r="1.2" fill="#ffffff"/>
+                  <circle cx="5.64" cy="18.36" r="1.2" fill="#ffffff"/>
+                </svg>
+
+                <!-- Ícone da Lua (Contorno branco) -->
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+              </div>
+            </label>
+          </div>
+        </li>
       </ul>
     </div>
   </div>
 </nav>
+
+<script>
+  (function () {
+    const toggleSwitch = document.querySelector('#checkbox-tema');
+    const savedTheme = localStorage.getItem('theme') || 'light';
+
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    if (toggleSwitch) {
+      toggleSwitch.checked = savedTheme === 'dark';
+
+      toggleSwitch.addEventListener('change', function (e) {
+        const nextTheme = e.target.checked ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('theme', nextTheme);
+      });
+    }
+  })();
+</script>
 {% endwith %}
