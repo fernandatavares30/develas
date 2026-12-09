@@ -1,5 +1,6 @@
 
 from datetime import date
+
 from django.db import models
 
 
@@ -46,21 +47,17 @@ class Vaga(models.Model):
     ]
 
     titulo = models.CharField("título", max_length=100)
-    empresa = models.ForeignKey(
-        Empresa,
-        on_delete=models.CASCADE
-    )
+    empresa = models.ForeignKey(Empresa, on_delete=models.CASCADE)
     area = models.ForeignKey(
-        Area,
-        verbose_name="área",
-        on_delete=models.PROTECT
+        Area, verbose_name="área", on_delete=models.PROTECT
     )
     cidade = models.CharField(max_length=60)
     nivel = models.CharField("nível", max_length=20, choices=NIVEIS)
-    modalidade = models.CharField(max_length=20, choices=MODALIDADES)
+    modalidade = models.CharField(
+        max_length=20, choices=MODALIDADES
+    )
     skills = models.CharField(
-        max_length=200,
-        help_text="Separadas por vírgula"
+        max_length=200, help_text="Separadas por vírgula"
     )
     descricao = models.TextField("descrição", blank=True)
     prazo = models.DateField()
@@ -83,29 +80,24 @@ class Vaga(models.Model):
 
 
 class Mentora(models.Model):
-    """Uma mentora do Coletivo DevElas."""
+    """Uma mentora do Coletivo."""
 
     nome = models.CharField(max_length=100)
-
     area = models.ForeignKey(
-        Area,
-        verbose_name="área",
-        on_delete=models.PROTECT
+        Area, verbose_name="área", on_delete=models.PROTECT
     )
-
     cargo = models.CharField(max_length=100)
     empresa = models.CharField(max_length=100, blank=True)
-
     anos_de_experiencia = models.PositiveIntegerField(
         "anos de experiência"
     )
-
     bio = models.TextField()
     linkedin = models.URLField("LinkedIn", blank=True)
-
     disponivel = models.BooleanField(
-        "disponível para mentorar",
-        default=True
+        "disponível para mentorar", default=True
+    )
+    publicada = models.BooleanField(
+        "publicada no site", default=False
     )
 
     class Meta:
@@ -113,6 +105,12 @@ class Mentora(models.Model):
 
     def __str__(self):
         return self.nome
+
+    def iniciais(self):
+        partes = self.nome.split()
+        if len(partes) == 1:
+            return partes[0][0].upper()
+        return (partes[0][0] + partes[-1][0]).upper()
 
     def selo(self):
         if self.anos_de_experiencia >= 10:

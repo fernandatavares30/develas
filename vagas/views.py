@@ -1,17 +1,22 @@
+
 from datetime import date
 
 from django.shortcuts import get_object_or_404, render
 
 from vagas.dados import MINHAS_SKILLS
-from vagas.models import Area, Empresa, Vaga
+from vagas.models import Area, Empresa, Mentora, Vaga
 from vagas.regras import compatibilidade, skills_que_faltam
 
 
 def preparar(vaga):
-    """Anota na vaga o resultado das regras, para o template mostrar."""
+    """Anota na vaga o resultado das regras."""
     vaga.aberta = vaga.esta_aberta()
-    vaga.compatibilidade = compatibilidade(vaga.lista_de_skills(), MINHAS_SKILLS)
-    vaga.faltam = skills_que_faltam(vaga.lista_de_skills(), MINHAS_SKILLS)
+    vaga.compatibilidade = compatibilidade(
+        vaga.lista_de_skills(), MINHAS_SKILLS
+    )
+    vaga.faltam = skills_que_faltam(
+        vaga.lista_de_skills(), MINHAS_SKILLS
+    )
     return vaga
 
 
@@ -35,6 +40,7 @@ def mural(request):
     modalidade = request.GET.get("modalidade", "")
 
     vagas = Vaga.objects.filter(prazo__gte=date.today())
+
     if area:
         vagas = vagas.filter(area__nome=area)
     if nivel:
@@ -62,7 +68,28 @@ def mural(request):
 
 def detalhe(request, vaga_id):
     vaga = get_object_or_404(Vaga, id=vaga_id)
-    return render(request, "vagas/detalhe.html", {"vaga": preparar(vaga)})
+    return render(
+        request,
+        "vagas/detalhe.html",
+        {"vaga": preparar(vaga)}
+    )
+
+
+def mentoras(request):
+    lista = Mentora.objects.filter(publicada=True)
+
+    so_disponiveis = request.GET.get("disponiveis") == "1"
+
+    if so_disponiveis:
+        lista = lista.filter(disponivel=True)
+
+    contexto = {
+        "mentoras": lista,
+        "total": lista.count(),
+        "so_disponiveis": so_disponiveis,
+    }
+
+    return render(request, "vagas/mentoras.html", contexto)
 
 
 def sobre(request):
